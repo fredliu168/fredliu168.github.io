@@ -23,7 +23,7 @@
     zh: {
       title: 'The Epub AI Assistant — 把书库装进浏览器侧边栏',
       description: 'Chrome 侧边栏 AI 双语 EPUB 阅读器插件：本地导入书籍、段落流式双语翻译、整章摘要、划词翻译，模型配置只存在你的浏览器里。',
-      desc: '本地书架、段落双语、整章摘要、划词翻译。自带 API Key，直连任意 OpenAI 兼容接口，书和密钥都不离开你的浏览器。'
+      desc: '本地书架、段落双语、整章摘要、划词翻译。自带 API Key，直连任意 OpenAI 兼容接口，书籍与配置保存在本地；启用 AI 后，相关文本和认证信息会发送至你指定的模型服务。'
     },
     en: {
       title: 'The Epub AI Assistant — your library, in the browser side panel',
@@ -40,13 +40,13 @@
       'nav.install': 'Install',
       'nav.faq': 'FAQ',
       'nav.github': 'GitHub',
-      'nav.cta': '3-step setup',
+      'nav.cta': 'Install',
 
       'nav.sub': 'Browser extension build · books and model config stay local.',
       'hero.pill': 'Browser extension · no login · local-first',
       'hero.title': 'Read EPUB, translate bilingually and summarize with AI —<br>all inside the <span class="mark">browser side panel</span>.',
-      'hero.lede': 'Import local books or remote EPUB links and configure an OpenAI-compatible model service right inside the extension. Books, API keys and reading history stay in this browser.',
-      'hero.cta1': 'Three steps to install',
+      'hero.lede': 'Import local books or remote EPUB links and configure an OpenAI-compatible model service right inside the extension. Books and configuration are stored locally. When AI is enabled, relevant text is sent to your chosen service.',
+      'hero.cta1': 'Install from Chrome Store',
       'hero.cta2': 'Watch it read a book',
       'hero.fact1': 'Local',
       'hero.fact1k': 'Storage',
@@ -56,12 +56,14 @@
       'hero.fact3k': 'Model access',
       'hero.fact4': '5',
       'hero.fact4k': 'Interface languages',
+      'hero.preview.title': 'The refreshed reader',
+      'hero.preview.alt': 'Teal EPUB reader with chapter navigation and reading tools',
       'hero.card.title': 'Model config',
       'hero.card.sub': 'Everything is stored in this browser only, for talking to an OpenAI-compatible endpoint.',
       'hero.card.prompt': 'Translation prompt',
       'hero.card.welcome': 'Show welcome page',
       'hero.card.done': 'Done',
-      'hero.side.note': '↑ The model-config dialog from the extension itself, copied 1:1 — provider, Base URL, API key, model and prompts, all stored locally.',
+      'hero.side.note': 'A calm teal interface, an independent book icon and clear sans-serif headings. Shown with an original demo book.',
 
       'demo.kicker': 'Live demo',
       'demo.h2': 'One page, two voices',
@@ -158,9 +160,17 @@
       'models.prompt.summary': 'Summary prompt (editable)',
       'models.note': 'The default templates work out of the box; rewrite them to taste — add a glossary, require the original, translate without commentary.',
 
+      'store.1.t': 'Open Chrome Web Store',
+      'store.1.d': 'Visit the store listing for The Epub AI Assistant.',
+      'store.cta': 'Install from Chrome Web Store',
+      'store.2.t': 'Add to Chrome',
+      'store.2.d': 'Click “Add to Chrome” on the store page and confirm the browser prompt.',
+      'store.3.t': 'Import an EPUB and start reading',
+      'store.3.d': 'Open the side panel from the extension icon and import a local EPUB. Configure and enable your model service when you want AI translation, word explanations or summaries.',
+      'store.source': 'Developers: build and install from source',
       'install.kicker': 'Install',
-      'install.h2': 'Three steps into Chrome',
-      'install.sub': 'The extension is installed unpacked, so the source stays in your hands; the side panel needs Chrome 116 or newer.',
+      'install.h2': 'Start reading with Chrome Web Store',
+      'install.sub': 'Install from Chrome Web Store without building the extension or enabling Developer mode. Requires Chrome 116 or newer.',
       'install.1.t': 'Clone and install dependencies',
       'install.2.t': 'Build the extension',
       'install.2.d': 'TypeScript compile plus a Vite bundle; the manifest is emitted into dist/ as well.',
@@ -194,7 +204,7 @@
 
       'final.h2': 'Your library, in the side panel',
       'final.p': 'A reader that does not get in the way: books on your machine, the translation in front of you, the key only in your browser.',
-      'final.cta1': 'Start with the build',
+      'final.cta1': 'Install from Chrome Store',
       'final.cta2': 'Read the source',
       'foot.terms': 'Terms of use',
       'foot.privacy': 'Privacy',
@@ -333,6 +343,9 @@
       if (!btn.classList.contains('done')) btn.textContent = t('common.copy');
     });
 
+    var previewImage = $('.hero-preview-image');
+    if (previewImage) previewImage.alt = lang === 'zh' ? '深青色 EPUB 阅读界面：章节目录、正文与阅读工具栏' : I18N.en['hero.preview.alt'];
+
     var meta = META[lang];
     document.title = meta.title;
     setMeta('name', 'description', meta.description);
@@ -363,7 +376,7 @@
      ============================================================ */
 
   var THEME_KEY = 'epub-ai-theme';
-  var THEME_COLOR = { light: '#f7f3ee', dark: '#17130f' };
+  var THEME_COLOR = { light: '#f3f7f6', dark: '#101e1c' };
   var themeToggle = $('#theme-toggle');
   var themeAnimTimer = null;
 
