@@ -19,7 +19,7 @@ import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from '
 import { dirname, join, resolve } from 'node:path';
 
 const PUBLIC_DIR = resolve(process.cwd(), 'public');
-const ROOTS = ['omniagent', 'epub-ai'];
+const ROOTS = ['omniagent', 'epub-ai', 'xingxun'];
 const EXT = 'css|js|mjs|png|ico|svg|webp|avif|jpg|jpeg|gif';
 
 /* local refs only: excludes absolute URLs (no ':' allowed) and fragments */

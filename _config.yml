@@ -43,6 +43,7 @@ i18n_dir: :lang
 skip_render:
   - 'omniagent/**'   # omniagent 宣传主页：独立静态页，原样拷贝
   - 'epub-ai/**'     # The Epub AI Assistant 宣传页：独立静态页，原样拷贝
+  - 'xingxun/**'     # 星巡 AI 运维产品主页与部署教程：独立静态页
 
 # Writing
 new_post_name: :title.md # File name of new posts
