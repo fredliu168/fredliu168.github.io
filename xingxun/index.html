@@ -73,7 +73,11 @@
 cd aiops
 docker build -t xingxun-aiops:1.1 .
 docker save xingxun-aiops:1.1 | gzip &gt; xingxun-aiops-v1.1.tar.gz
-sha256sum xingxun-aiops-v1.1.tar.gz &gt; xingxun-aiops-v1.1.tar.gz.sha256</code></pre></div></article><article class="step"><div class="step-num">03</div><div><h3>传到服务器并导入</h3><p>把 `xingxun-aiops-v1.1.tar.gz` 上传到 Linux 主机，然后导入镜像：</p><pre><code>gzip -dc xingxun-aiops-v1.1.tar.gz | docker load
+sha256sum xingxun-aiops-v1.1.tar.gz &gt; xingxun-aiops-v1.1.tar.gz.sha256</code></pre></div></article><article class="step"><div class="step-num">03</div><div><h3>传到服务器并导入</h3><p>在 Linux 主机下载镜像与校验文件。若下载中断，重新执行第一条命令会从已有文件继续；确认校验和与 gzip 完整性都通过后再导入：</p><pre><code>curl -fL --retry 5 --retry-all-errors --continue-at - -o xingxun-aiops-v1.1.tar.gz https://github.com/fredliu168/aiops/releases/download/server-v1.1/xingxun-aiops-v1.1.tar.gz
+curl -fL --retry 5 --retry-all-errors -o xingxun-aiops-v1.1.tar.gz.sha256 https://github.com/fredliu168/aiops/releases/download/server-v1.1/xingxun-aiops-v1.1.tar.gz.sha256
+sha256sum -c xingxun-aiops-v1.1.tar.gz.sha256
+gzip -t xingxun-aiops-v1.1.tar.gz
+gzip -dc xingxun-aiops-v1.1.tar.gz | docker load
 docker image ls xingxun-aiops</code></pre><p>发布离线镜像：<code>gh release create server-v1.1 xingxun-aiops-v1.1.tar.gz xingxun-aiops-v1.1.tar.gz.sha256 --target v1.1 --title "星巡服务端 v1.1"</code>。Release 上传成功后，本页会自动显示镜像下载按钮。</p></div></article><article class="step"><div class="step-num">04</div><div><h3>创建密钥与数据目录</h3><p>密钥是 32 字节随机值。妥善保存并限制读取权限；每台服务器使用独立密钥。</p><pre><code>sudo mkdir -p /srv/xingxun/data
 sudo openssl rand -hex 32 | sudo tee /srv/xingxun/api-key &gt; /dev/null
 sudo chown -R 65532:65532 /srv/xingxun/data
