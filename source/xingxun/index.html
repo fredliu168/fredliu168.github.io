@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,16 @@
 <meta property="og:url" content="https://fredliu168.github.io/xingxun/">
 <meta property="og:image" content="https://fredliu168.github.io/xingxun/assets/desktop-client.png">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<script>
+(function () {
+  try {
+    const saved = localStorage.getItem('xingxun-theme');
+    const theme = saved === 'light' || saved === 'dark' ? saved
+      : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.dataset.theme = theme;
+  } catch (_) {}
+})();
+</script>
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"星巡 AI 运维","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, macOS, Windows","url":"https://fredliu168.github.io/xingxun/","codeRepository":"https://github.com/fredliu168/aiops","description":"自托管 Linux 服务端与原生桌面运维客户端。","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}
@@ -24,7 +34,14 @@
 <header class="topbar">
   <a class="brand" href="#top" aria-label="星巡 AI 运维首页"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 3 35 12v16l-15 9L5 28V12L20 3Z"/><path d="m11 22 6-11 3 8 4-5 5 15-9-7-5 5-4-5Z"/></svg></span><span>星巡 <b>AI OPS</b></span></a>
   <nav aria-label="主导航"><a href="#features">产品能力</a><a href="#install">安装部署</a><a href="#workflow">客户端使用</a><a href="#faq">常见问题</a></nav>
-  <a class="nav-github" href="https://github.com/fredliu168/aiops" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+  <div class="nav-actions">
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换到亮色模式" title="切换到亮色模式" aria-pressed="false">
+      <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+      <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.2A8.5 8.5 0 0 1 8.8 3.6 8.7 8.7 0 1 0 20.4 15.2Z"/></svg>
+      <span id="theme-label">亮色</span>
+    </button>
+    <a class="nav-github" href="https://github.com/fredliu168/aiops" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+  </div>
 </header>
 <main id="top">
   <section class="hero wrap">
